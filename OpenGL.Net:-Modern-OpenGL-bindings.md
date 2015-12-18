@@ -1,4 +1,4 @@
-# OpenGL.Net: Modern OpenGL bindings
+# Introduction
 
 Anyone who wanted to develop a C# application based on OpenGL was faced with the choice of wrapper library exposing the OpenGL entry points and constants.
 
