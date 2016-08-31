@@ -1,0 +1,1 @@
+Every OpenGL developer will face the problem of loading driver functions pointers to appropriately access to the extension system offered by the OpenGL API.
