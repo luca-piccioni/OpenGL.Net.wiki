@@ -7,8 +7,9 @@ Anyone who wanted to develop a C# application based on OpenGL was faced with the
 This project was started years ago to to fill in gaps of some existing libraries (such as Tao.Framework). I wished to have an OpenGL wrapper library that:
 * Matches as close as possible the OpenGL specification;
 * Integrates fluently with the target language (C# in this case):
-    * Function overloads;
     * Strongly typed enumerations;
+    * Function overloads;
+    * Variant arguments;
 * Good documentation integration;
 * Maintainable code and updated OpenGL specification.
 
