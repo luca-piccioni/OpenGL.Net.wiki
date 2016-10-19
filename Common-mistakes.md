@@ -1,0 +1,22 @@
+# Common mistakes
+
+## Out parameters of String type
+
+Certain methods returns back a `string`, but you can notice that the underlying OpenGL.Net method accept a `StringBuilder` parameter. For example: 
+
+    void GetActiveAttrib(UInt32 program, UInt32 index, Int32 bufSize, out Int32 length, out Int32 size, out Int32 type, [Out] StringBuilder name)
+
+In this case, you must allocate a `StringBuilder` big enought to hold the data returned. In this case, the correct way to code `GetActiveAttrib` is
+
+    int attributeBufferSize;
+
+    // Get inputs maximum length for name
+    Gl.GetProgram(obj, Gl.ACTIVE_ATTRIBUTE_MAX_LENGTH, out attributeBufferSize);
+    // Allocate the StringBuilder
+    StringBuilder nameBuffer = new StringBuilder(attributeBufferSize);
+    // Some version of Mono has strange StringBuilder implementation
+    nameBuffer.EnsureCapacity(attributeBufferSize);
+    // Obtain active input informations
+    Gl.GetActiveAttrib(obj, i, attributeBufferSize, out nameLength, out size, out type, nameBuffer);
+    // Obtain active input location
+    string name = nameBuffer.ToString();
