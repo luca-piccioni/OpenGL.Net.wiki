@@ -38,14 +38,22 @@ private void RenderControl_ContextDestroying(object sender, GlControlEventArgs e
 
 Since the *GlControl* creates an OpenGL context at handle creation time, there are designer properties that allow to control the context creation.
 
-The GlControl implementation allow to control the OpenGL context attributes only in the case the driver implements OpenGL 3.1 or the *WGL_ARB_create_context* extension; this will allow you to:
-- set a specific OpenGL version (i.e. 3.3);
+In the case the driver implements OpenGL 3.1 or the *WGL_ARB_create_context* extension the GlControl implementation allow the control of the OpenGL context attributes ; this will allow you to:
+- optionally request a specific OpenGL version (i.e. 3.3);
 - setup *debug* and *forward compatibility* context flags;
 - request a specific OpenGL profile (only if *WGL_ARB_create_context_profile* extension is supported)
   - *Core* profile
   - *Compatibility* profile
-- request a robust context
+- request a robust context (only if *WGL_ARB_create_context_robustness* extension is supported)
+
+In the case the driver does not support the minimum requirements, it creates a standard context.
 
 ## Framebuffer attributes
 
-The pixel format is essential in the application initialization. The *GlControl* allow the definition of the minimum requirements of the buffers.
+The pixel format is essential in the application initialization. The *GlControl* allow the definition of the minimum requirements of the buffers. The properties are:
+- Color bits: it defaults to 24. To accept any color depth set to 0.
+- Depth bits: it defaults to 0. Set to an higher value in the case you need depth buffer.
+- Stencil bits: it defaults to 0. Set to an higher value in the case you need stencil buffer.
+- Multisample bits: it defaults to 0. Set to an higher value in the case you need multisampled buffer. This value is considered only if _GL_ARB_multisample_ is supported.
+- Double buffering: it defaults to true. It is recommended to keep the default value.
+- Swap interval: setup vertical sync. If _(WGL|GLX)_swap_interval_ is supported, set to 1 to enable V-Sync or set to 0 to disable V-Sync; higher values are allowed. If the _(WGL|GLX)_swap_interval_tear_ is supported, you can set to -1 to enable adaptive V-Sync; in the case it is not supported, V-Sync will result enabled.
