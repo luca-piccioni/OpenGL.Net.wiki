@@ -36,4 +36,32 @@ The `MemoryLock` is an `IDisposable` utility class that pins the memory passed t
 
 ### String parameters copied only by reference
 
-TODO
+I has problems in setting the transform varyings on a shader. Attributes names reach the shader state in a damaged state, just like the memory was reused. Investigating on it I've understood that the OpenGL call stores of the string argument pointer instead of copying the string.
+
+This caused the problem; I've resolved by allocating manually the string arguments of `Gl.TransformFeedbackVaryings`, till the program linkage.
+
+     if (Gl.CurrentExtensions.TransformFeedback2_ARB || Gl.CurrentExtensions.TransformFeedback_EXT) {
+		string[] feedbackVaryings = _FeedbackVaryings.ToArray();
+
+		// Bug in NVIDIA drivers? Not exactly, but the NVIDIA driver hold the 'feedbackVaryings' pointer until
+		// glLinkProgram is executed, causing linker errors like 'duplicate varying names are not allowed' or garbaging
+		// part of the returned strings via glGetTransformFeedbackVarying
+		feedbackVaryingsPtrs = feedbackVaryings.AllocHGlobal();
+
+		// Specify feedback varyings
+		Gl.TransformFeedbackVaryings(ObjectName, feedbackVaryingsPtrs, (int)cctx.FeedbackVaryingsFormat);
+	}
+
+The magic is performed in `AllocHGlobal`:
+
+	public static IntPtr[] AllocHGlobal(this String[] array)
+	{
+		IntPtr[] unmanagedArray = new IntPtr[array.Length];
+
+		for (int i = 0; i < array.Length; i++)
+			unmanagedArray[i] = Marshal.StringToHGlobalAnsi(array[i]);
+
+		return (unmanagedArray);
+	}
+
+Probably on unmanaged languages the problem is minimized because the string array is statically initialized or scoped on the stack of the method calling `glLinkProgram`.
