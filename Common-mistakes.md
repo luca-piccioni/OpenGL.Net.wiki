@@ -1,4 +1,4 @@
-# Out parameters of String type
+### Out parameters of String type
 
 Certain methods returns back a `string`, but you can notice that the underlying OpenGL.Net method accept a `StringBuilder` parameter. For example: 
 
@@ -19,7 +19,7 @@ In this case, you must allocate a `StringBuilder` big enough to hold the data re
     // Obtain active input location
     string name = nameBuffer.ToString();
 
-# Pointer arguments
+### Pointer arguments
 
 If a method accept a pointer argument, there is the risk that the actual method implementation store the pointer temporarily to use it later. This may cause a memory access problem, since the GC collector is free to move the managed objects memory.
 
@@ -33,3 +33,7 @@ The solution is pin the memory of the managed object (informing the GC) till is 
 	}
 
 The `MemoryLock` is an `IDisposable` utility class that pins the memory passed to the constructor.
+
+### String parameters copied only by reference
+
+TODO
