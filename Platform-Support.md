@@ -25,6 +25,8 @@ Below there are listed the library paths used for requesting symbol loading. Tho
 * **[GLES2]**: "*libGLESv2.so*"
 * **[GLX]**: "*libGL.so.1*"
 * **[EGL]**: "*libEGL.so*"
+* **[VC4]**: "*libbcm_host.so*"
+* **[WFC]**: "*libWFC.so*"
 
 ## MacOS
 
