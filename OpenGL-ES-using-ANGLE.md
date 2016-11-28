@@ -4,7 +4,16 @@ It is possible to run OpenGL ES on Microsoft Windows OS using [ANGLE](https://gi
 
 ## How to enable ANGLE implementation
 
-OpenGL ES API implemented by ANGLE is loaded using EGL.
+OpenGL ES API implemented by ANGLE is loaded using EGL. ANGLE itself implements EGL API. By enabling EGL implementation, the application access to OpenGL ES API through EGL sub-system.
 
 ## ANGLE on Windows
 
+On Windows platform, OpenGL.Net searches for ANGLE libraries depending on the build configuration and process bitness. One of the following path are used for loading GL/EGL entry points:
+* "*ANGLE\winrt10d\x64*": 64 bit process, Debug configuration
+* "*ANGLE\winrt10\x64*": 64 bit process, Release configuration
+* "*ANGLE\winrt10d\x86*": 32 bit process, Debug configuration
+* "*ANGLE\winrt10\x86*": 32 bit process, Release configuration
+
+## ANGLE on other systems
+
+Currently I've never tested ANGLE on other systems than Windows.
