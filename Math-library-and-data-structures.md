@@ -47,9 +47,9 @@ The `IModelMatrix` classes has the following methods and properties:
 
 ## Data structures
 
-OpenGL.Net has defined a number of data structures useful for passing data to OpenGL. These data structures are the most commonly used types:
+OpenGL.Net has defined a number of data structures useful for passing data to OpenGL. These data structures are the most commonly used types. The available classes are vertices, matrices and colors.
 
-**Vertex data structures**
+**Vertex structures**
 
 * Value type to support correct marshaling
 * Naming convention: _Vertex{postfix}_
@@ -62,7 +62,14 @@ OpenGL.Net has defined a number of data structures useful for passing data to Op
 * Support dot-product (`*` operator) and cross-product (`^` operator)
 * Support equality operators and `IEquatable<T>` interface
 
-**Color data structures**
+**Matrix structures**
+
+* Value type to support correct marshaling
+* Naming convention: _Matrix{columns}x{rows}{postfix}
+* Support single-precision and double-precision base types
+* Do not implement matrix math, but you can get a `IMatrix `instance using `ToMatrix()` method
+
+**Color structures**
 
 * Value type to support correct marshaling  
 * Naming convention: _Color{postfix}_
