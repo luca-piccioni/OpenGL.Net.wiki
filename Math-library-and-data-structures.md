@@ -65,7 +65,7 @@ OpenGL.Net has defined a number of data structures useful for passing data to Op
 **Matrix structures**
 
 * Value type to support correct marshaling
-* Naming convention: _Matrix{columns}x{rows}{postfix}
+* Naming convention: _Matrix{columns}x{rows}{postfix}_
 * Support single-precision and double-precision base types
 * Do not implement matrix math, but you can get a `IMatrix `instance using `ToMatrix()` method
 
