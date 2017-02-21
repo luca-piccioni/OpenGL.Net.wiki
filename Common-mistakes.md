@@ -1,3 +1,17 @@
+### Keep an eye on overloads: `glOrtho` and `glOrthof`
+
+There are some OpenGL command that have similar names, and because the suffix removal they seems a simple overload utility: they are not!
+
+Take as example the two functions:
+- [glOrtho](https://www.khronos.org/registry/OpenGL-Refpages/gl2.1/xhtml/glOrtho.xml)
+- [glOrthof](https://www.khronos.org/registry/OpenGL-Refpages/es1.1/xhtml/glOrtho.xml)
+
+The corresponding _OpenGL.Net_ methods are:
+- [Gl.Ortho(double, ..., double)](https://github.com/luca-piccioni/OpenGL.Net/blob/master/OpenGL.Net/Gl.VERSION_1_0.cs#L12766) for `glOrtho`
+- [Gl.Ortho(float, ..., float)](https://github.com/luca-piccioni/OpenGL.Net/blob/ee77ecf0339e987cbb9f57a4d2bfb32f06813899/OpenGL.Net/Gl.VERSION_ES_CM_1_0.cs#L126) for `glOrthof`
+
+They seems the same function, but the former is specified by the _OpenGL 1.0_ specification and the latter is specified by _OpenGL ES 1.0_ specification (that is another different implementation). Probably the latter will be not found on your system, causing a `NullReferenceException`.
+
 ### Out parameters of String type
 
 Certain methods returns back a `string`, but you can notice that the underlying OpenGL.Net method accept a `StringBuilder` parameter. For example: 
