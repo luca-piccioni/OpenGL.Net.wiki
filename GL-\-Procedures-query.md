@@ -1,36 +1,10 @@
 # Procedures query
 
-Every OpenGL developer will face the problem of loading driver functions pointers to appropriately access to the extension system offered by the OpenGL API.
-
-This issue is usually solved by linking a wrapper library, like the famous [GLEW](https://github.com/nigels-com/glew), but unfortunately this would work if you use an "un-managed" language like C or C++. Since OpenGL.Net is written in a managed language, it must manage the function pointers all the same, also for functions exported by the base operating system library (i.e. opengl32.dll on Windows platform).
-
-OpenGL.Net automatically manages function pointers loading, almost like GLEW does (but with some significant differences). Indeed you can execute the functions without worrying about.
+OpenGL.Net support various APIs, which function pointers are loaded at run-time. This is performed by calling `Gl.BindAPI()` method, just after an OpenGL context is made current on the current thread. This method loads the specific OpenGL implementation pointers for the current thread (threads have local storage for every function pointer, hence this function shall be called for each thread). If you use the `DeviceContext` you don't have to worry about calling `Gl.BindAPI()` yourself.
 
 ## Function aliasing
 
-This is a very important topic, since the application correctness may be affected by the knowledge of the issues deriving from the OpenGL function aliasing, and how they are managed within OpenGL.Net.
-
-### Introduction
-
-> What is a function alias?
-
-A function alias is an OpenGL API function which is equivalent to another OpenGL API function. They have the number of arguments of the same type, they have the same return type and they are semantically equivalent; indeed the only difference is the actual function name.
-
-> Why there are function aliases?
-
-The [Khronos](https://www.khronos.org/) consortium has introduced a collaborative extension definition system that allows OpenGL implementers to introduce their extensions, and publish a specification that allow developers to take advantages of it. This is good, since this method allows a competitive environment that promote the evolution of the standard. Normally, when an extension is registered, the function names and symbols names are standardized by starting with _gl_ (or _GL__) and ending with the vendor suffix (i.e. _ATI_, _AMD_ or _NV_).
-
-When a vendor-specific extension is requested by the majority of the OpenGL users, most of vendors defines a common extension specification based on the original vendor-specific extensions (possibly unchanged); the new extension promotes the required functions and symbol by renaming them using the above convention, but using the common suffix _EXT_.
-
-Finally, the common extensions can be included in the OpenGL standard; this is performed by including the extension specification in the OpenGL specification, and removing any suffix from function and symbol names.
-
-When a function or a symbol is promoted, often (not always!) happens that the semantic of the function (or of the symbol) remains unchanged, hence the function aliasing.
-
-### The implementation
-
-Normally, an OpenGL developer chooses a minimum version required for running the application. In this way he can assume the presence of certain API functions. In the case it is necessary to support older OpenGL implementation, without giving up features that allow faster executions, it is possible to support specific extension; however, the OpenGL developer must use a coherent set of function defined by each extension, since they could be coupled to work together (it is not a good idea to mix ARB with EXT with vendor-specific functions).
-
-To overcome this issue, usually the developer fix a "promotion level" to be used (i.e. _ARB_ or _EXT_), and occasionally update the relative code when the minimum requirements changes.
+OpenGL.Net is aware of function aliases. Indeed there is a chance to execute a core function or an extension functions, depending on the current OpenGL implementation offered by the driver.
 
 However, OpenGL.Net does not declare a method for each entry point available. Instead, make use of the function aliasing to scale the execution of the implementation currently available. Indeed a method can actually point to one of the many (aliasing) functions. For example, consider the following code:
 
@@ -47,9 +21,7 @@ The OpenGL.Net procedure loader prefers the following entry points, in that orde
 - Core API functions (OpenGL API or OpenGL ES API)
 - _ARB_ extension functions (_ARB_ suffix)
 - _EXT_ extension functions (_EXT_ suffix)
-- Vendor-specific extension functions
-
-Note that aliasing statements are not generated based solely of the function signature; the aliasing information is provided directly from the OpenGL specification, since the aliasing is not about syntax, but it is about semantic. However, functions not being syntactically equivalent cannot be aliases even if they are declared as such. 
+- Vendor-specific extension functions (i.e. _NV, _AMD, _INTEL...)
 
 ### The consequences
 
