@@ -3,8 +3,8 @@
 ### General
 
 * [Project introduction](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Abstract)
-* [GL version and extensions query](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Version-and-extensions-query)
 * [GL procedures query](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Procedures-query)
+* [GL version and extensions query](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Version-and-extensions-query)
 * [Device context and GL context](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Device-Context-and-GL-Context)
 * [Math library and data structures](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Math-library-and-data-structures)
 * [Common mistakes](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Common-mistakes)
