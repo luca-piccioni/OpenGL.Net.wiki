@@ -1,8 +1,12 @@
-OpenGL.Net offers raw API that you can use for implementing your own abstraction layer. However, it offers also a set of utilities for creating the appropriate device contextes depending on the platform and the host-specific environment.
+OpenGL.Net offers raw API that you can use for implementing your own abstraction layer. However, it offers also a set of utilities for creating the appropriate device contexts depending on the platform and the host-specific environment.
+
+OpenGL.Net does not implement (publicly) a common window abstraction, letting the user to decide which library should create and manage the system user interface. Normally a UI tool-kits offer many ways to get a native window handle, representing the attachment to a renderable area. Additionally to the window handle, most of systems requires also a display handle, often derivable from the window handle (but on Windows the display handle is not meaningful, defaulting to zero).
+
+Using the display and window handles, platform APIs allow creation of the device context, which is necessary for creating OpenGL contexts. The OpenGL context management is responsibility of the platform API as well, like swapping back buffer, managing OpenGL context currency, and so on: `DeviceContext` class ease the user for managing OpenGL contexts.
 
 ## Device Context Overview
 
-The `DeviceContext` abstraction is used for creating/destroying GL contexts, managing current GL context and managing buffers swapping (double-buffering and V-Sync). When a GL context is made current, it should be made current on the `DeviceContext` instance that has created it; platform-specific behavior may allow mixing device contexts and GL contexts.
+The `DeviceContext` abstraction can be thought as an factory of OpenGL contexts, managing current OpenGL context and managing buffers swapping (double-buffering and V-Sync). When an OpenGL context is made current, it should be made current on the `DeviceContext` instance that has created it; platform-specific behavior may allow mixing device contexts and OpenGL contexts.
 
 A `DeviceContext` can be created using one of the following `DeviceContext` methods:
 - `static DeviceContext Create(IntPtr display, IntPtr windowHandle)`
@@ -13,13 +17,31 @@ A `DeviceContext` can be created using one of the following `DeviceContext` meth
 
 Device contexts are normally created by native handles offered by the underlying platform API. The method `public static DeviceContext Create(IntPtr display, IntPtr windowHandle)` should be used when using a native window as rendering destination.
 
-Native windows must be created by the user, following the instructions found in [Surfaces](https://github.com/luca-piccioni/OpenGL.Net/wiki/Surfaces).
+	using (DeviceContext device = DeviceContext.Create(display, handle)) {
+		device.ChoosePixelFormat(new DevicePixelFormat(24));
+
+		IntPtr ctx = device.CreateContext(IntPtr.Zero);
+		if (device.MakeCurrent(ctx) == false)
+			throw new InvalidOperationException();
+                // ...
+	}
 
 ## Windowless Factory
 
-It is possible to create `DeviceContext` instances that apparently they are not linked to any native window by using `static DeviceContext Create()`. However, you should be aware that the instances created with this method are bound to a common native window. The common (and hidden) native window is created at OpenGL.Net initialization time, and kept for offering the device context factory method.
+It is possible to create `DeviceContext` instances that apparently they are not linked to any native window by using `static DeviceContext Create()`. However, you should be aware that the instances created with this method may be bound to a common native window. The common (and hidden) native window is created at OpenGL.Net initialization time, and kept for offering the device context factory method.
 
 Indeed it's possible to use concurrently multiple device contexts created using this method, but they should be used for off-screen rendering purposes.
+
+	using (DeviceContext device = DeviceContext.Create()) {
+		// XXX: device.ChoosePixelFormat(new DevicePixelFormat(24)); will throw an exception
+		// XXX: device.SetPixelFormat(...); will throw an exception the same
+
+		IntPtr ctx = device.CreateContext(IntPtr.Zero);
+		if (device.MakeCurrent(ctx) == false)
+			throw new InvalidOperationException();
+                // ...
+	}
+}
 
 ## P-Buffer Factory
 
