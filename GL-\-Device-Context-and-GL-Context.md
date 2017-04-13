@@ -1,6 +1,6 @@
 OpenGL.Net offers raw API that you can use for implementing your own abstraction layer. However, it offers also a set of utilities for creating the appropriate device contexts depending on the platform and the host-specific environment.
 
-OpenGL.Net does not implement (publicly) a common window abstraction, letting the user to decide which library should create and manage the system user interface. Normally a UI tool-kits offer many ways to get a native window handle, representing the attachment to a renderable area. Additionally to the window handle, most of systems requires also a display handle, often derivable from the window handle (but on Windows the display handle is not meaningful, defaulting to zero).
+OpenGL.Net does not implement (publicly) a common window abstraction, letting the user to decide which library should create and manage the system user interface. Normally a UI tool-kits offer many ways to get a native window handle, representing the attachment to a renderable area. Additionally to the window handle, most of systems require also a display handle, often derivable from the window handle (but on Windows the display handle is not meaningful, defaulting to zero).
 
 Using the display and window handles, platform APIs allow creation of the device context, which is necessary for creating OpenGL contexts. The OpenGL context management is responsibility of the platform API as well, like swapping back buffer, managing OpenGL context currency, and so on: `DeviceContext` class ease the user for managing OpenGL contexts.
 
