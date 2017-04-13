@@ -25,16 +25,12 @@ The OpenGL.Net procedure loader prefers the following entry points, in that orde
 
 ### Context version
 
-The platform library used for loading OpenGL function pointers depends on the version of the current OpenGL context. The currently supported APIs are:
+The library used for querying/loading OpenGL function pointers depends on the version of the current OpenGL context and on the current OS. The currently supported/detectable APIs by `Gl.BindAPI()` are:
 * OpenGL (up to 4.5)
 * OpenGL ES
 * OpenGL ES 2+ (up to 3.2)
 
 You can find more precise information about on [Platform](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Platform-Support) page.
-
-### The consequences
-
-Indeed, you are aware that you cannot bind your application to the old extension methods. Instead, you need to take into account that the library entry points can execute core API functions. Usually this is not a problem, since strange side-effects due function promotion are very limited.
 
 ## Automatic error checking (debug only builds)
 
