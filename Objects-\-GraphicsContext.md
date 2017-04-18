@@ -1,1 +1,0 @@
-# GraphicsContext - OpenGL context abstraction
