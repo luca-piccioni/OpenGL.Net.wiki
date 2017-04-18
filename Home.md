@@ -21,5 +21,3 @@ To get started with OpenGL.Net, you can look at the samples directory and run th
 
 * [Project overview](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Abstract)
 * [How to update OpenGL.Net API](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-API-updates)
-
-# OpenGL.Net.Objects
