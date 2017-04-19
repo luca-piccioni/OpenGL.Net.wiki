@@ -50,9 +50,9 @@ The `MemoryLock` is an `IDisposable` utility class that pins the memory passed t
 
 ### String parameters copied only by reference
 
-I has problems in setting the transform varyings on a shader. Attributes names reach the shader state in a damaged state, just like the memory was reused. Investigating on it I've understood that the OpenGL call stores of the string argument pointer instead of copying the string.
+I had problems in setting the transform varyings on a shader. Attributes names reach the shader state in a damaged state, just like the memory was reused. Investigating on it I've understood that the OpenGL call stores of the string argument pointer instead of copying the string.
 
-This caused the problem; I've resolved by allocating manually the string arguments of `Gl.TransformFeedbackVaryings`, till the program linkage.
+This caused the problem; I've resolved it by allocating manually the string arguments of `Gl.TransformFeedbackVaryings`, till the program linkage.
 
      if (Gl.CurrentExtensions.TransformFeedback2_ARB || Gl.CurrentExtensions.TransformFeedback_EXT) {
 		string[] feedbackVaryings = _FeedbackVaryings.ToArray();
@@ -78,4 +78,4 @@ The magic is performed in `AllocHGlobal`:
 		return (unmanagedArray);
 	}
 
-Probably on unmanaged languages the problem is minimized because the string array is statically initialized or scoped on the stack of the method calling `glLinkProgram`.
+Probably in un-managed languages the problem is minimized because the string array is statically initialized or scoped on the stack of the method calling `glLinkProgram`.
