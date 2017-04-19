@@ -1,5 +1,5 @@
-When the [WGL_ARB_create_context](https://www.khronos.org/registry/OpenGL/extensions/ARB/WGL_ARB_create_context.txt) extension is implemented, it is possible to create an OpenGL context specifying attributes. But how we can know whether WGL_ARB_create_context is supported without creating a temporary context? We can't.
+# The static initialization
 
-When `Gl` is accessed, its static constructor will create a temporary OpenGL context to query the available extensions, and collect and cache all information about the default implementation. This information can be accessed via `Gl.CurrentVersion` and `Gl.CurrentExtensions` properties.
+OpenGL.Net initialize itself when `Gl` is accessed for the first time. The initialization process consists of creating a native window, create an OpenGL context for introspecting versions and extensions. This information can be accessed via `Gl.CurrentVersion` and `Gl.CurrentExtensions` properties, and they are relative to the compatible context created at initialization time.
 
-To make the OpenGL.Net initialization deterministic, you can execute the static method `Gl.Initialize()`, forcing the static constructor execution. This is particularly useful when you manually manage the OpenGL context creation, instead of using the `DeviceContext` abstraction.
+To make the OpenGL.Net initialization deterministic, you can execute the static method `Gl.Initialize()`, forcing the static constructor execution. This is particularly useful when you manually manage the OpenGL context creation, instead of using the `DeviceContext` abstraction. Indeed, the static initialization of `Gl` will screw the OpenGL context current on the thread, and can be avoided by calling `Gl.Initialize()`.
