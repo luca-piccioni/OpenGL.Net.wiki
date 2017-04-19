@@ -1,14 +1,10 @@
-OpenGL.Net offers raw API that you can use for implementing your own abstraction layer. However, it offers also a set of utilities for creating the appropriate device contexts depending on the platform and the host-specific environment.
+OpenGL.Net offers raw API that you can use for implementing your own abstraction layer. However, it offers also a set of utilities for creating the appropriate device contexts depending on the platform.
 
-OpenGL.Net does not implement (publicly) a common window abstraction, letting the user to decide which library should create and manage the system user interface. Normally a UI tool-kits offer many ways to get a native window handle, representing the attachment to a renderable area. Additionally to the window handle, most of systems require also a display handle, often derivable from the window handle (but on Windows the display handle is not meaningful, defaulting to zero).
-
-Using the display and window handles, platform APIs allow creation of the device context, which is necessary for creating OpenGL contexts. The OpenGL context management is responsibility of the platform API as well, like swapping back buffer, managing OpenGL context currency, and so on: `DeviceContext` class ease the user for managing OpenGL contexts.
+OpenGL.Net does not implement a common window abstraction, letting the user to decide which library should create and manage the system user interface. Normally an UI tool-kits offer some way to get a native window handle (and the relative display handle, if meaningful), representing the attachment to a renderable area. Using the display and window handles, platform APIs allow creation of the device context, which is necessary for creating OpenGL contexts.
 
 ## Device Context Overview
 
-The `DeviceContext` abstraction can be thought as an factory of OpenGL contexts, managing current OpenGL context and managing buffers swapping (double-buffering and V-Sync). When an OpenGL context is made current, it should be made current on the `DeviceContext` instance that has created it; platform-specific behavior may allow mixing device contexts and OpenGL contexts.
-
-A `DeviceContext` can be created using one of the following `DeviceContext` methods:
+The `DeviceContext` abstraction can be thought as a factory of OpenGL contexts. A `DeviceContext` can be created using one of the following `DeviceContext` methods:
 - `static DeviceContext Create(IntPtr display, IntPtr windowHandle)`
 - `static DeviceContext Create()`
 - `static DeviceContext Create(INativePBuffer nativeBuffer)`
@@ -49,21 +45,23 @@ Most of the platforms offers a pixel buffer storage which able users to perform 
 
 The appropriate `INativePBuffer` instance can be created by `INativePBuffer CreatePBuffer(DevicePixelFormat pixelFormat, uint width, uint height)`. Since the P-Buffer pixel format is already determined at construction time, you must not set the `DeviceContext` pixel format.
 
-# GL Context Overview
+## Device pixel format
 
-Once you have the most appropriate DeviceContext implementation, you should initialize it for managing GL context instances. Each GL context instance is identified by an `IntPtr` (that is simply a pointer).
+Before creating any GL context, a pixel format must be defined for the device context. You must set the pixel format only if the DeviceContext was created by `Create(IntPtr display, IntPtr windowHandle)`; in the other cases you shouldn't attempt to set any pixel format.
 
-Here is the `DeviceContext` abstract interface:
-- `IntPtr CreateContext(IntPtr sharedContext)`
-- `IntPtr CreateContextAttrib(IntPtr sharedContext, int[] attribsList)`
-- `bool MakeCurrent(IntPtr ctx)`
-- `bool DeleteContext(IntPtr ctx)`
-- `void SwapBuffers()`
-- `bool SwapInterval(int interval)`
 - `DevicePixelFormatCollection PixelsFormats { get; }`
 - `void ChoosePixelFormat(DevicePixelFormat pixelFormat)`
 - `void SetPixelFormat(DevicePixelFormat pixelFormat)`
 
-Before creating any GL context, a pixel format must be defined for the device context. You must set the pixel format only if the DeviceContext was created by `Create(IntPtr display, IntPtr windowHandle)`; in the other cases you shouldn't attemp to set any pixel format.
+# GL Context Overview
 
-You can use SetPixelFormat or ChoosePixelFormat, depending whether you want to manually select the pixel format.
+Once you have the most appropriate DeviceContext implementation, with a pixel format set, you can use it for the creation of OpenGL contexts. Each GL context instance is identified by an `IntPtr` (that is simply a pointer).
+
+- `IntPtr CreateContext(IntPtr sharedContext)`
+- `IntPtr CreateContextAttrib(IntPtr sharedContext, int[] attribsList)`
+- `bool DeleteContext(IntPtr ctx)`
+
+The OpenGL context should be managed by the `DeviceContext` that has created it; the following interface is available:
+- `bool MakeCurrent(IntPtr ctx)`
+- `void SwapBuffers()`
+- `bool SwapInterval(int interval)`
