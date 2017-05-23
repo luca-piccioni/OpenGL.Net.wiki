@@ -10,31 +10,15 @@ Libraries searched by various supported API are:
 
 Below there are listed the library paths used for requesting symbol loading. Those strings can be modified on specific environment using an application configuration file, but they should be fine for any standard system.
 
-### Windows
+                Windows         GNU/Linux         MacOS                         Android
 
-* **[GL]**: "*opengl32.dll*"
-* **[GLES1]**: "*libGLESv1_CM.dll*"
-* **[GLES2]**: "*libGLESv2.dll*"
-* **[WGL]**: "*opengl32.dll*" 
-* **[EGL]**: "*libEGL.dll*"
+    [GL   ] "opengl32.dll"      "libGL.so.1"      "/usr/X11/lib/libGL.1.dylib"
+    [GLES1] "libGLESv1_CM.dll"  "libGLESv2.so"                                  "libGLESv2.dll"
+    [GLES2] "libGLESv2.dll"     "libGLESv2.so"                                  "libGLESv2.dll"
+    [GLX  ]                     "libGL.so.1"      "libGL.so.1"
+    [WGL  ] "opengl32.dll" 
+    [EGL  ] "libEGL.dll"        "libEGL.so"                                     "libEGL.dll"
+    [VC4  ]                     "libbcm_host.so"
+    [WFC  ]                     "libWFC.so"
 
-### GNU/Linux
 
-* **[GL]**: "*libGL.so.1*"
-* **[GLES1]**: "*libGLESv2.so*"
-* **[GLES2]**: "*libGLESv2.so*"
-* **[GLX]**: "*libGL.so.1*"
-* **[EGL]**: "*libEGL.so*"
-* **[VC4]**: "*libbcm_host.so*"
-* **[WFC]**: "*libWFC.so*"
-
-## MacOS
-
-* **[GL]**: "*/usr/X11/lib/libGL.1.dylib*"
-* **[GLX]**: "*libGL.so.1*"
-
-## Android
-
-* **[GLES1]**: "*libGLESv2.dll*"
-* **[GLES2]**: "*libGLESv2.dll*"
-* **[EGL]**: "*libEGL.dll*"
