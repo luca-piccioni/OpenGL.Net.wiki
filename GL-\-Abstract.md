@@ -45,6 +45,7 @@ The repository consists of multiple directories located at the root; each direct
 Currently the project is developed using:
 
 * [Visual Studio 2015](https://www.visualstudio.com), [Xamarin](https://www.xamarin.com/) integrated with Visual Studio, on Windows 7
+* [Visual Studio 2017 15.3] (https://www.visualstudio.com) on Windows 7
 * [Monodevelop](http://www.monodevelop.com/), with [Mono](http://www.mono-project.com/), on [Ubuntu 16](https://www.ubuntu.com/desktop)
 
 ## Running configurations
