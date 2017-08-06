@@ -24,6 +24,6 @@ As examples:
 
 # Backward compatibility
 
-Since the GL specification has the concept of command aliasing (equivalent commands), every command being an alias of another command will not be generated. It is mandatory the call to the aliasing command. Indeed, an actual call to `glTexImage3DEXT` is not possible if `glTexImage3D` is implemented; this is managed automatically by loading correct procedures.
+Since the GL specification has the concept of command aliasing (equivalent commands); every command being an alias of another command will not be generated. Instance example: an actual call to `glTexImage3DEXT` is not possible if `glTexImage3D` is implemented; this is managed automatically by loading correct procedures.
 
 This is a fundamental topic, since it is not possible to guarantee backward compatibility: the current _OpenGL.Net_ API follows _Khronos_ specification; if the alias information changes, then _OpenGL.Net_ public API changes. However, not so many changes are expected during specification development (normally the changes happens after the promotion of _EXT_ commands to _ARB/KHR_, or _ARB/KHR_ to core, i.e. without any suffix).
