@@ -1,0 +1,27 @@
+### DeviceContext unit tests status
+
+- [x] `INativePBuffer CreatePBuffer(DevicePixelFormat pixelFormat, uint width, uint height)`
+- [x] `DeviceContext Create()`
+- [x] `DeviceContext Create(IntPtr display, IntPtr windowHandle)`
+- [x] `DeviceContext Create(INativePBuffer nativeBuffer)`
+- [x] `uint RefCount`
+- [x] `void IncRef()`
+- [x] `void DecRef()`
+- [x] `string DefaultAPI`
+- [ ] `KhronosVersion Version`
+- [x] `IEnumerable<string> GetAvailableAPIs()`
+- [x] `IEnumerable<string> AvailableAPIs`
+- [x] `IntPtr CreateContext(IntPtr sharedContext)`
+- [ ] `IntPtr CreateContextAttrib(IntPtr sharedContext, int[] attribsList)`
+- [x] `IntPtr CreateContextAttrib(IntPtr sharedContext, int[] attribsList, KhronosVersion api)`
+- [ ] `bool MakeCurrent(IntPtr ctx)`
+- [ ] `bool DeleteContext(IntPtr ctx)`
+- [ ] `void SwapBuffers()`
+- [ ] `bool SwapInterval(int interval)`
+- [ ] `DevicePixelFormatCollection PixelsFormats`
+- [ ] `void ChoosePixelFormat(DevicePixelFormat pixelFormat)`
+- [ ] `void SetPixelFormat(DevicePixelFormat pixelFormat)`
+- [ ] `bool IsPixelFormatSet`
+- [x] `IntPtr GetCurrentContext()`
+- [ ] `bool IsDisposed`
+- [ ] `void Dispose()`
