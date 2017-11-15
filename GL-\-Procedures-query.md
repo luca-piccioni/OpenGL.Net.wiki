@@ -8,8 +8,6 @@ OpenGL.Net loads only those methods that are required for the current GL context
 
 Take the `glGetPointerv` method as example:
 
-	[AliasOf("glGetPointervEXT")]
-	[AliasOf("glGetPointervKHR")]
 	[RequiredByFeature("GL_VERSION_1_1")]
 	[RequiredByFeature("GL_VERSION_4_3")]
 	[RequiredByFeature("GL_VERSION_4_3", Profile = "core")]
