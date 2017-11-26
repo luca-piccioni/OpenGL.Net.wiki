@@ -38,7 +38,7 @@ private void RenderControl_ContextDestroying(object sender, GlControlEventArgs e
 
 Since the *GlControl* creates an OpenGL context at handle creation time, there are designer properties that allow to control the context creation.
 
-In the case the driver implements OpenGL 3.1 or the *WGL_ARB_create_context* extension the GlControl implementation allow the control of the OpenGL context attributes ; this will allow you to:
+In the case the driver implements OpenGL 3.1 (or the *WGL_ARB_create_context* extension), GlControl controls the OpenGL context attributes; this will allow you to:
 - optionally request a specific OpenGL version (i.e. 3.3);
 - setup *debug* and *forward compatibility* context flags;
 - request a specific OpenGL profile (only if *WGL_ARB_create_context_profile* extension is supported)
