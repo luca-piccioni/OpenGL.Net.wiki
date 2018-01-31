@@ -48,6 +48,8 @@ The solution is pin the memory of the managed object (informing the GC) till is 
 
 The `MemoryLock` is an `IDisposable` utility class that pins the memory passed to the constructor.
 
+AFAIK the GL functions affected by the GC are only the ones that modify the GL client state (such as `glVertexPointer`). For modern GL versions, this issue does not exist because it has no more client memory management.
+
 ### String parameters copied only by reference
 
 I had problems in setting the transform varyings on a shader. Attributes names reach the shader state in a damaged state, just like the memory was reused. Investigating on it I've understood that the OpenGL call stores of the string argument pointer instead of copying the string.
