@@ -6,6 +6,7 @@ To get started with OpenGL.Net, you can look at the samples directory and run th
 
 * [API philosophy](https://github.com/luca-piccioni/OpenGL.Net/wiki/API-philosophy)
 * [Initialization](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Initialization)
+* [How do I... [WIP]](https://github.com/luca-piccioni/OpenGL.Net/wiki/Wiki-%5C-How-Do-I)
 * [GL procedures loading](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Procedures-query)
 * [Device context and GL context](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Device-Context-and-GL-Context)
 * [GL version and extensions query](https://github.com/luca-piccioni/OpenGL.Net/wiki/GL-%5C-Version-and-extensions-query)
