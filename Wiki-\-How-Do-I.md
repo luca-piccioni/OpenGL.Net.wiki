@@ -10,7 +10,7 @@
   * [Create projection matrices](#Createprojectionmatrices)
   * [Create model matrices](#Createmodelmatrices)
   * [Create model-view-projection matrices](#Createmodel-view-projectionmatrices)
-
+  * [Project a vertex](#Project a vertex]
 
 # Call OpenGL functions
 OpenGL functions have the same name as the GL specification but without the namespace prefix ('gl', 'egl', 'wgl' and 'glX') and the argument type suffixes ('f', 'd', 'ui', etc...).
@@ -104,4 +104,14 @@ Matrix4x4f v = Matrix4x4f.Translated(0.0f, 0.0f, 10.0f).Inverse;
 Matrix4x4f m = Matrix4x4f.Identity;
 
 Matrix4x4f mvp = p * v * m;
+```
+### Project a vertex
+```C#
+Matrix4x4f p = Matrix4x4f.Ortho(-1.0f, +1.0f, -1.0f, +1.0f, -10.0f, 10.0f);
+Matrix4x4f v = Matrix4x4f.Translated(0.0f, 0.0f, 10.0f).Inverse;
+Matrix4x4f m = Matrix4x4f.Identity;
+
+Matrix4x4f mvp = p * v * m;
+Vertex4f v = new Vertex4f.Zero;   // (0, 0, 0, 1)
+Vertex3f r = (Vertex3f)(mvp * v); // (0, 0, -10)
 ```
