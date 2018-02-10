@@ -10,7 +10,7 @@
   * [Create projection matrices](#Createprojectionmatrices)
   * [Create model matrices](#Createmodelmatrices)
   * [Create model-view-projection matrices](#Createmodel-view-projectionmatrices)
-  * [Project a vertex](#Project a vertex]
+  * [Project a vertex](#Projectavertex)
 
 # Call OpenGL functions
 OpenGL functions have the same name as the GL specification but without the namespace prefix ('gl', 'egl', 'wgl' and 'glX') and the argument type suffixes ('f', 'd', 'ui', etc...).
