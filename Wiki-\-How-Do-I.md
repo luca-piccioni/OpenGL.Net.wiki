@@ -10,6 +10,7 @@
   * [Create projection matrices](#Createprojectionmatrices)
   * [Create model matrices](#Createmodelmatrices)
   * [Create model-view-projection matrices](#Createmodel-view-projectionmatrices)
+  * [Create the normal matrix](#Createthenormalmatrix)
   * [Project a vertex](#Projectavertex)
 
 # Call OpenGL functions
@@ -106,6 +107,11 @@ Matrix4x4f v = Matrix4x4f.Translated(0.0f, 0.0f, 10.0f).Inverse;
 Matrix4x4f m = Matrix4x4f.Identity;
 
 Matrix4x4f mvp = p * v * m;
+```
+### Create the normal matrix
+```C#
+Matrix4x4f mv = Matrix4x4f.Identity;
+Matrix3x3f n = new Matrix3x3f(mv, 3, 3).Inverse.Transposed
 ```
 ### Project a vertex
 ```C#
