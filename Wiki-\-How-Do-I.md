@@ -72,12 +72,14 @@ Using _OpenGL.Net.Math_ package you can execute math on CPU. This is necessary f
 ### Basics
 ```C#
 Vertex3f v1 = new Vertex3f(); // XYZ zeroed
-Vertex2f v2 = new Vertex2f(1.0f, 2.0f);
-Vertex4f v3 = new Vertex4f(2.3f); // XYZW have same values
-Vertex2ui v4 = Vertex2ui.UnitX; // X unit vector
+Vertex4f v2 = new Vertex4f(); // XYZW zeroed
+Vertex2f v3 = new Vertex2f(1.0f, 2.0f);
+Vertex4f v4 = new Vertex4f(2.3f); // XYZW have same values
+Vertex2ui v5 = Vertex2ui.UnitX; // X unit vector
 ```
 ### Homogeneous coordinates
 ```C#
+Vertex4f x = Vertex4f.UnitX; // (1, 0, 0, 1)
 Vertex4f v1 = new Vertex4f(10.0f, 10.0f, 10.0f, 10.0f);
 Vertex3f v2 = new Vertex3f(1.0f, 1.0f, 1.0f);
 Vertex3f v3 = (Vertex3f)v1;
@@ -112,6 +114,6 @@ Matrix4x4f v = Matrix4x4f.Translated(0.0f, 0.0f, 10.0f).Inverse;
 Matrix4x4f m = Matrix4x4f.Identity;
 
 Matrix4x4f mvp = p * v * m;
-Vertex4f v = new Vertex4f.Zero;   // (0, 0, 0, 1)
-Vertex3f r = (Vertex3f)(mvp * v); // (0, 0, -10)
+Vertex4f v = new Vertex4f(0.0f, 0.0f, 0.0f);   // (0, 0, 0, 1)
+Vertex3f r = (Vertex3f)(mvp * v);              // (0, 0, -10)
 ```
