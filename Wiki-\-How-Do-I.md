@@ -42,15 +42,16 @@ Gl.UniformMatrix2(0, false, new[] { 1.0f, 0.0f, 0.0f, 1.0f });                  
 // Matrix types have (explicit) cast defined
 Gl.UniformMatrix4(0, false, (float[])Matrix4x4f.Ortho2D(0.0f, 1.0f, 0.0f, 1.0f)); // layout(location = 0) uniform mat4 m;
 ```
-Altought the above lines are functional, they allocates an array. To avoid this performance issue, use reference overrides (note the suffix).
+Altought the above lines are functional, they allocates an array. To avoid this performance issue, use generic overrides (note the suffix).
 ```C#
 Matrix4x4f m = Matrix4x4f.Ortho2D(0.0f, 1.0f, 0.0f, 1.0f);
-Gl.UniformMatrix4f(0, 1, false, ref m);                // layout(location = 0) uniform mat4 m;
+Gl.UniformMatrix4f(0, 1, false, m);                // layout(location = 0) uniform mat4 m;
 
 Matrix4x4d dm = Matrix4x4d.Ortho2D(0.0, 1.0, 0.0, 1.0);
-Gl.UniformMatrix4d(0, 1, false, ref dm);               // layout(location = 0) uniform dmat4 m;
+Gl.UniformMatrix4d(0, 1, false, dm);               // layout(location = 0) uniform dmat4 m;
 ```
 ## Uniform arrays
+Type safety is good, but it doesn't help here, and we have to deal with pointers; fortunately we have unsafe overloads.
 ```C#
 Vertex4i[] v = new Vertex4i[4];
 unsafe {
@@ -66,7 +67,6 @@ unsafe {
     }
 }
 ```
-Type safety is good, but it doesn't help here, and we have to deal with pointers; fortunately we have unsafe overloads.
 # Math
 Using _OpenGL.Net.Math_ package you can execute math on CPU. This is necessary for passing information to the shader programs. Available structures are matrices, vertices, and quaternions.
 ## Vertices
