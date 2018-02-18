@@ -5,7 +5,6 @@ This page is trying to guide the user to the API; this is not a tutorial about O
 * [Call OpenGL functions](#CallOpenGLfunctions)
 * [OpenGL Objects](#Createopenglobjects)
   * [Buffers](#Buffers)
-  * [Shaders](#Shaders)
 * [Set shader uniforms](#Setshaderuniforms)
   * [Simple uniforms](#Simpleuniforms)
   * [Uniform matrices](#Uniformmatrices)
