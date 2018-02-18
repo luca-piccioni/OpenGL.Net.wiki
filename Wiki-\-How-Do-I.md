@@ -1,5 +1,11 @@
 # How do I...
+
+This page is trying to guide the user to the API; this is not a tutorial about OpenGL itself. It focuses on the API design, such as overrides and special variations with respect to the C style API.
+
 * [Call OpenGL functions](#CallOpenGLfunctions)
+* [OpenGL Objects](#Createopenglobjects)
+  * [Buffers](#Buffers)
+  * [Shaders](#Shaders)
 * [Set shader uniforms](#Setshaderuniforms)
   * [Simple uniforms](#Simpleuniforms)
   * [Uniform matrices](#Uniformmatrices)
@@ -23,6 +29,18 @@ Gl.Color3(1.0f, 0.0f, 0.0f); Gl.Vertex2(0.0f, 0.0f);
 Gl.Color3(0.0f, 1.0f, 0.0f); Gl.Vertex2(0.5f, 1.0f);
 Gl.Color3(0.0f, 0.0f, 1.0f); Gl.Vertex2(1.0f, 0.0f);
 Gl.End();
+```
+# Create OpenGL objects
+## Buffers
+Create a simple buffer objects:
+```C#
+float[] buffer = new[] { ... };
+
+// Equivalent to glGenBuffers(1, &obj)
+uint obj = Gl.GenBuffer();
+
+Gl.BindBuffer(BufferTarget.ArrayBuffer, obj);
+Gl.BufferData(BufferTarget.ArrayBuffer, (uint)(4 * buffer.Length), buffer, BufferUsage.StaticDraw);
 ```
 # Set shader uniforms
 ## Simple uniforms
