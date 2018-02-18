@@ -5,6 +5,7 @@ This page is trying to guide the user to the API; this is not a tutorial about O
 * [Call OpenGL functions](#CallOpenGLfunctions)
 * [OpenGL Objects](#Createopenglobjects)
   * [Buffers](#Buffers)
+  * [Shaders](#Shaders)
 * [Set shader uniforms](#Setshaderuniforms)
   * [Simple uniforms](#Simpleuniforms)
   * [Uniform matrices](#Uniformmatrices)
@@ -40,6 +41,44 @@ uint obj = Gl.GenBuffer();
 
 Gl.BindBuffer(BufferTarget.ArrayBuffer, obj);
 Gl.BufferData(BufferTarget.ArrayBuffer, (uint)(4 * buffer.Length), buffer, BufferUsage.StaticDraw);
+```
+## Shaders
+```C#
+public uint CreateShader()
+{
+	string[] source = {
+		"#version 150 compatibility\n",
+		"uniform mat4 uMVP;\n",
+		"in vec2 aPosition;\n",
+		"in vec3 aColor;\n",
+		"out vec3 vColor;\n",
+		"void main() {\n",
+		"	gl_Position = uMVP * vec4(aPosition, 0.0, 1.0);\n",
+		"	vColor = aColor;\n",
+		"}\n"
+	};
+
+	uint obj = Gl.CreateShader(ShaderType.VertexShader);
+	Gl.ShaderSource(ShaderName, source);
+	Gl.CompileShader(ShaderName);
+	int compiled;
+
+	Gl.GetShader(ShaderName, ShaderParameterName.CompileStatus, out compiled);
+	if (compiled != 0)
+		return obj;
+
+	// Not compiled!
+	Gl.DeleteShader(obj);
+
+	const int logMaxLength = 1024;
+
+	StringBuilder infolog = new StringBuilder(logMaxLength);
+	int infologLength;
+
+	Gl.GetShaderInfoLog(ShaderName, logMaxLength, out infologLength, infolog);
+
+	throw new InvalidOperationException($"unable to compile shader: {infolog}");
+}
 ```
 # Set shader uniforms
 ## Simple uniforms
