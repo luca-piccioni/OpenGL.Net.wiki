@@ -90,7 +90,7 @@ Gl.Uniform1(0, 1);                // layout(location = 0) uniform int v;
 You have also reference overloads: they takes a blittable structures with the proper layout.
 ```C#
 Vertex3f v1 = Vertex3f.UnitX;
-Gl.Uniform3f(0, 1 /* count */, ref v1); // layout(location = 0) uniform vec3 v;
+Gl.Uniform3f(0, 1 /* count */, v1); // layout(location = 0) uniform vec3 v;
 ```
 ## Uniform matrices
 ```C#
