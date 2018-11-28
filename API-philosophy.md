@@ -11,10 +11,10 @@ Function pointers are loaded depending on the current OpenGL context (or any spe
 
 # Command and enumeration naming guidelines
 
-* All GL (and related) commands and constants have a prefix for indicating the API which they belongs to. This prefix is removed during the code generation.
+* All GL (and related) commands and constants have a prefix for indicating the API which they belong to. This prefix is removed during the code generation.
 * In the case the command or the constant starts with a numeric character, the symbol is prefixed with an underscore (_) character.
 * Commands can have a postfix indicating which kind of data takes as arguments (i.e. `f` or `fv`): the postfix is removed, taking the advantage of the method overloading offered by C#.
-* In the case one or more parameters have an enumeration type, then the signature with enumeration is preferred; the canonical signature is not generated (usually).
+* In case when one or more parameters have an enumeration type, the signature with enumeration is preferred; the canonical signature is not generated (usually).
 * Command parameters should follow the GL specification; in this way the parameter order, type and name are coherent with the specification.
 
 As examples:
