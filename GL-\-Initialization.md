@@ -1,4 +1,4 @@
-OpenGL.Net initialize itself when `Gl` is accessed for the first time. The initialization process consists of creating a native window, create an OpenGL context for introspecting versions, extensions and limits. This information can be accessed via `Gl.CurrentVersion`, `Gl.CurrentExtensions` and `Gl.CurrentLimits` properties, and they are relative to the compatible context created at initialization time.
+OpenGL.Net initializes itself when `Gl` is accessed for the first time. The initialization process consists of creating a native window and an OpenGL context for introspecting versions, extensions and limits. This information can be accessed via `Gl.CurrentVersion`, `Gl.CurrentExtensions` and `Gl.CurrentLimits` properties, and they are relative to the compatible context created at initialization time.
 
 # Static initialization
 
