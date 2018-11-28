@@ -87,7 +87,7 @@ Gl.Uniform3(0, 1.0f, 1.0f, 1.0f); // layout(location = 0) uniform vec3 v;
 Gl.Uniform1(0, 1.0f);             // layout(location = 0) uniform float v;
 Gl.Uniform1(0, 1);                // layout(location = 0) uniform int v;
 ```
-You have also reference overloads: they takes a blittable structures with the proper layout.
+You have also reference overloads: they take a blittable structures with the proper layout.
 ```C#
 Vertex3f v1 = Vertex3f.UnitX;
 Gl.Uniform3f(0, 1 /* count */, v1); // layout(location = 0) uniform vec3 v;
@@ -98,7 +98,7 @@ Gl.UniformMatrix2(0, false, new[] { 1.0f, 0.0f, 0.0f, 1.0f });                  
 // Matrix types have (explicit) cast defined
 Gl.UniformMatrix4(0, false, (float[])Matrix4x4f.Ortho2D(0.0f, 1.0f, 0.0f, 1.0f)); // layout(location = 0) uniform mat4 m;
 ```
-Altought the above lines are functional, they allocates an array. To avoid this performance issue, use generic overrides (note the suffix).
+Although the above lines are functional, they allocate an array. To avoid performance issues, use generic overrides (note the suffix).
 ```C#
 Matrix4x4f m = Matrix4x4f.Ortho2D(0.0f, 1.0f, 0.0f, 1.0f);
 Gl.UniformMatrix4f(0, 1, false, m);                // layout(location = 0) uniform mat4 m;
