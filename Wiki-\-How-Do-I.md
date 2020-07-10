@@ -2,22 +2,22 @@
 
 This page is trying to guide the user to the API; this is not a tutorial about OpenGL itself. It focuses on the API design, such as overrides and special variations with respect to the C style API.
 
-* [Call OpenGL functions](#CallOpenGLfunctions)
-* [OpenGL Objects](#Createopenglobjects)
+* [Call OpenGL functions](#Call-opengl-functions)
+* [OpenGL Objects](#Create-opengl-objects)
   * [Buffers](#Buffers)
   * [Shaders](#Shaders)
-* [Set shader uniforms](#Setshaderuniforms)
-  * [Simple uniforms](#Simpleuniforms)
-  * [Uniform matrices](#Uniformmatrices)
-  * [Uniform arrays](#Uniformarrays)
+* [Set shader uniforms](#Set-shader-uniforms)
+  * [Simple uniforms](#Simple-uniforms)
+  * [Uniform matrices](#Uniform-matrices)
+  * [Uniform arrays](#Uniform-arrays)
 * [Math](#Math)
   * [Vertices basics](#Basics)
-  * [Homogeneous coordinates](#Homogeneouscoordinates)
-  * [Create projection matrices](#Createprojectionmatrices)
-  * [Create model matrices](#Createmodelmatrices)
-  * [Create model-view-projection matrices](#Createmodel-view-projectionmatrices)
-  * [Create the normal matrix](#Createthenormalmatrix)
-  * [Project a vertex](#Projectavertex)
+  * [Homogeneous coordinates](#Homogeneous-coordinates)
+  * [Create projection matrices](#Create-projection-matrices)
+  * [Create model matrices](#Create-model-matrices)
+  * [Create model-view-projection matrices](#Create-model-view-projection-matrices)
+  * [Create the normal matrix](#Create-the-normal-matrix)
+  * [Project a vertex](#Project-a-vertex)
 
 # Call OpenGL functions
 OpenGL functions have the same name as the GL specification but without the namespace prefix ('gl', 'egl', 'wgl' and 'glX') and the argument type suffixes ('f', 'd', 'ui', etc...).
